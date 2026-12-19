@@ -42,6 +42,7 @@ modules:
         --strip-components=2 \
         --exclude=./usr/share/doc \
         ./usr/share
+      - install -Dm644 sh.cider.Cider.png ${FLATPAK_DEST}/share/pixmaps/cider.png
       - install -Dm755 cider-wrapper /app/bin/cider-wrapper
       - desktop-file-edit --set-key=Exec --set-value=cider-wrapper ${FLATPAK_DEST}/share/applications/cider.desktop
       - install -Dm644 ${FLATPAK_DEST}/share/pixmaps/cider.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/cider.png
@@ -50,9 +51,11 @@ modules:
       - install -Dm644 -t /app/share/metainfo ${FLATPAK_ID}.metainfo.xml
     sources:
       - type: file
+        path: sh.cider.Cider.png
+      - type: file
         dest-filename: cider.deb
-        url: https://repo.cider.sh/apt/pool/main/cider-v4.0.17-linux-x64.deb
-        sha256: 09a9e94b4cb27563a418aa7ff12215489ec46af154b3dc41c548262fd0145c95
+        url: https://repo.cider.sh/apt/pool/main/cider_4.1.0_amd64.deb
+        sha256: 9387fd3bed02613f8f53e579b93af6984023f42419830a0409fea5a554feefd3
         only-arches:
           - x86_64
         x-checker-data:
